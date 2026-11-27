@@ -34,7 +34,13 @@ def main():
     out_width, out_height = read_png_size(OUTPUT)
     if (out_width, out_height) != (1024, 1024):
         raise ValueError("written entry.png failed validation")
-    print(f"wrote {OUTPUT} ({out_width}x{out_height})")
+    src_size = os.path.getsize(SOURCE)
+    out_size = os.path.getsize(OUTPUT)
+    if out_size != src_size:
+        raise ValueError(
+            f"written entry.png is {out_size} bytes, expected {src_size}"
+        )
+    print(f"wrote {OUTPUT} ({out_width}x{out_height}, {out_size} bytes)")
 
 
 if __name__ == "__main__":
